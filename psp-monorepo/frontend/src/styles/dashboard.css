@@ -1,0 +1,240 @@
+/* =========================================================================
+   PSP Platform — Dashboard / Data Surfaces
+   ========================================================================= */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ------------------------------ Welcome ---------------------------------- */
+.welcome-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.welcome-card--super {
+  background: linear-gradient(135deg, #f5f7ff 0%, #ffffff 60%);
+  border-left: 4px solid var(--color-primary);
+}
+.welcome-card__title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.welcome-card__subtitle {
+  color: var(--color-text-muted);
+  font-size: 13.5px;
+}
+.welcome-card__cta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ------------------------------ Summary cards ---------------------------- */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.summary-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.summary-card__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.summary-card__value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text);
+  font-feature-settings: 'tnum' 1;
+}
+.summary-card__delta {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.summary-card__delta--success { color: var(--color-success); }
+.summary-card__delta--warning { color: var(--color-warning); }
+.summary-card__delta--danger  { color: var(--color-danger); }
+
+/* ------------------------------ Panel ------------------------------------ */
+.panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.panel__head h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.panel__head a {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ------------------------------ Charts row ------------------------------- */
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.chart-frame {
+  width: 100%;
+  height: 260px;
+}
+
+/* ------------------------------ Table ------------------------------------ */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.data-table thead th {
+  text-align: left;
+  background-color: #f7f9fd;
+  color: var(--color-text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+.data-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.data-table tbody tr:hover {
+  background-color: #fafbfd;
+}
+.data-table code {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--color-text);
+}
+.data-table .numeric {
+  font-feature-settings: 'tnum' 1;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ------------------------------ Status pills ----------------------------- */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.status-pill::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.status-pill--success {
+  background-color: rgba(46, 204, 113, 0.14);
+  color: #1f8c4d;
+}
+.status-pill--success::before { background-color: var(--color-success); }
+.status-pill--pending {
+  background-color: rgba(243, 156, 18, 0.16);
+  color: #a86609;
+}
+.status-pill--pending::before { background-color: var(--color-warning); }
+.status-pill--failed {
+  background-color: rgba(231, 76, 60, 0.14);
+  color: #a83227;
+}
+.status-pill--failed::before { background-color: var(--color-danger); }
+
+/* ------------------------------ Governance grid (super admin) ------------ */
+.governance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.governance-tile {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-color: #fbfcfe;
+}
+.governance-tile__label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.governance-tile__value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ------------------------------ Responsive ------------------------------- */
+@media (max-width: 1100px) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .governance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charts-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .summary-grid { grid-template-columns: 1fr; }
+  .governance-grid { grid-template-columns: 1fr; }
+  .welcome-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .welcome-card__cta { width: 100%; }
+  .welcome-card__cta .btn { flex: 1; justify-content: center; }
+}
